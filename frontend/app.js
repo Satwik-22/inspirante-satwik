@@ -350,6 +350,9 @@ const App = {
     badge.className = `role-badge ${user.role}`;
 
     // Show/hide elements based on role
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.add('hidden');
+    });
     // Admin sees admin tabs; student sees student tabs
     if (user.role === 'admin') {
       document.getElementById('tab-btn-admin-events').classList.remove('hidden');
