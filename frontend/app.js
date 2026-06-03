@@ -322,8 +322,16 @@ const App = {
     // Reset login form
     document.getElementById('login-form').reset();
 
+    // Clear all content containers so no stale data from this session
+    // bleeds into the next user's session
+    document.getElementById('admin-events-list').innerHTML = '';
+    document.getElementById('student-events-list').innerHTML = '';
+    document.getElementById('my-registrations-list').innerHTML = '';
+    document.getElementById('registrations-list').innerHTML = '';
+
     // Hide main app, show login page
     UI.hide('app');
+    UI.hide('registrations-panel');
     UI.show('login-page');
   },
 
@@ -343,21 +351,13 @@ const App = {
 
     // Show/hide elements based on role
     // Admin sees admin tabs; student sees student tabs
-    document.querySelectorAll('.admin-only').forEach(el => {
-      if (user.role === 'admin') {
-        el.classList.remove('hidden');
-      } else {
-        el.classList.add('hidden');
-      }
-    });
-
-    document.querySelectorAll('.student-only').forEach(el => {
-      if (user.role === 'student') {
-        el.classList.remove('hidden');
-      } else {
-        el.classList.add('hidden');
-      }
-    });
+    if (user.role === 'admin') {
+      document.getElementById('tab-btn-admin-events').classList.remove('hidden');
+      document.getElementById('tab-btn-create-event').classList.remove('hidden');
+    } else {
+      document.getElementById('tab-btn-student-events').classList.remove('hidden');
+      document.getElementById('tab-btn-my-registrations').classList.remove('hidden');
+    }
 
     // Hide login page, show app
     UI.hide('login-page');
@@ -365,9 +365,9 @@ const App = {
 
     // Load the default view for this role
     if (user.role === 'admin') {
-      this.loadAdminEvents();
+      this.switchTab('admin-events');
     } else {
-      this.loadStudentEvents();
+      this.switchTab('student-events');
     }
   },
 
@@ -379,12 +379,12 @@ const App = {
     });
 
     // Add active class to the clicked tab button
-    const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+    const activeBtn = document.getElementById(`tab-btn-${tabName}`);
     if (activeBtn) activeBtn.classList.add('active-tab');
 
     // Hide all tab content panels
-    document.querySelectorAll('.tab-content').forEach(panel => {
-      panel.classList.add('hidden');
+    ['tab-admin-events', 'tab-create-event', 'tab-student-events', 'tab-my-registrations'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
     });
 
     // Show the selected tab's content
@@ -592,16 +592,21 @@ const App = {
 
     try {
       // Events come back sorted by date from the backend
-      const events = await API.getEvents();
+      // Fetch events AND this student's registrations in parallel
+      // Promise.allSettled means both run at the same time — faster than sequential
+      // If the registrations fetch fails, we fall back to empty (no "Registered" badges shown)
+      const [eventsResult, myRegsResult] = await Promise.allSettled([
+        API.getEvents(),
+        API.getMyRegistrations()
+      ]);
 
-      // Also load this student's registrations so we know which ones they joined
-      let myRegistrations = [];
-      try {
-        myRegistrations = await API.getMyRegistrations();
-      } catch (e) {
-        // If this fails, we just won't show "registered" state — not critical
-        console.warn('Could not load my registrations:', e);
+      if (eventsResult.status === 'rejected') {
+        throw eventsResult.reason;
       }
+
+      const events = eventsResult.value;
+
+      const myRegistrations = myRegsResult.status === 'fulfilled' ? myRegsResult.value : [];
 
       // Build a Set of event IDs the student is registered for
       // Set gives us O(1) lookup instead of O(n) array search
