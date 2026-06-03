@@ -562,6 +562,15 @@ const App = {
       return;
     }
 
+    // Prevent creating events in the past
+    const today = new Date().toISOString().split('T')[0];
+
+    if (date < today) {
+        UI.showError('create-event-error', 'Event date cannot be in the past.');
+        return;
+    }
+
+    //Prevent 0 or Negative number of seats
     if (parseInt(capacity) < 1) {
       UI.showError('create-event-error', 'Capacity must be at least 1.');
       return;
