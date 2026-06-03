@@ -48,18 +48,18 @@
     <!-- Navigation Tabs -->
     <div class="tab-bar">
       <!-- Admin tabs -->
-      <button class="tab-btn admin-only active-tab" data-tab="admin-events">All Events</button>
-      <button class="tab-btn admin-only" data-tab="create-event">Create Event</button>
+      <button class="tab-btn hidden" id="tab-btn-admin-events" data-tab="admin-events">All Events</button>
+      <button class="tab-btn hidden" id="tab-btn-create-event" data-tab="create-event">Create Event</button>
 
       <!-- Student tabs -->
-      <button class="tab-btn student-only active-tab" data-tab="student-events">Browse Events</button>
-      <button class="tab-btn student-only" data-tab="my-registrations">My Registrations</button>
+      <button class="tab-btn hidden" id="tab-btn-student-events" data-tab="student-events">Browse Events</button>
+      <button class="tab-btn hidden" id="tab-btn-my-registrations" data-tab="my-registrations">My Registrations</button>
     </div>
 
     <!-- ===== ADMIN VIEWS ===== -->
 
     <!-- Admin: All Events Dashboard -->
-    <div id="tab-admin-events" class="tab-content admin-only">
+    <div id="tab-admin-events" class="tab-content hidden">
       <div class="content-header">
         <h2>All Events</h2>
         <p class="content-subtitle">Click an event to view its registrations</p>
@@ -68,7 +68,7 @@
     </div>
 
     <!-- Admin: Create Event Form -->
-    <div id="tab-create-event" class="tab-content admin-only hidden">
+    <div id="tab-create-event" class="tab-content hidden">
       <div class="content-header">
         <h2>Create New Event</h2>
       </div>
@@ -112,7 +112,7 @@
     <!-- ===== STUDENT VIEWS ===== -->
 
     <!-- Student: Browse Events -->
-    <div id="tab-student-events" class="tab-content student-only hidden">
+    <div id="tab-student-events" class="tab-content hidden">
       <div class="content-header">
         <h2>Upcoming Events</h2>
         <p class="content-subtitle">Events are sorted by date</p>
@@ -121,7 +121,7 @@
     </div>
 
     <!-- Student: My Registrations -->
-    <div id="tab-my-registrations" class="tab-content student-only hidden">
+    <div id="tab-my-registrations" class="tab-content hidden">
       <div class="content-header">
         <h2>My Registrations</h2>
       </div>
