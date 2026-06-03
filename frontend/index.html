@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Event Registration Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <!-- This section is shown when the user is not logged in -->
+  <div id="login-page" class="page">
+    <div class="login-container">
+      <h1>College Event Portal</h1>
+      <p class="login-subtitle">Please log in to continue</p>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter your username" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="error-msg hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="login-btn">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP (shown after login) ===== -->
+  <div id="app" class="hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="nav-brand">College Event Portal</span>
+      </div>
+      <div class="nav-right">
+        <span id="nav-user-name" class="nav-username"></span>
+        <span id="nav-role-badge" class="role-badge"></span>
+        <button id="logout-btn" class="btn btn-outline">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Navigation Tabs -->
+    <div class="tab-bar">
+      <!-- Admin tabs -->
+      <button class="tab-btn admin-only active-tab" data-tab="admin-events">All Events</button>
+      <button class="tab-btn admin-only" data-tab="create-event">Create Event</button>
+
+      <!-- Student tabs -->
+      <button class="tab-btn student-only active-tab" data-tab="student-events">Browse Events</button>
+      <button class="tab-btn student-only" data-tab="my-registrations">My Registrations</button>
+    </div>
+
+    <!-- ===== ADMIN VIEWS ===== -->
+
+    <!-- Admin: All Events Dashboard -->
+    <div id="tab-admin-events" class="tab-content admin-only">
+      <div class="content-header">
+        <h2>All Events</h2>
+        <p class="content-subtitle">Click an event to view its registrations</p>
+      </div>
+      <div id="admin-events-list" class="events-grid"></div>
+    </div>
+
+    <!-- Admin: Create Event Form -->
+    <div id="tab-create-event" class="tab-content admin-only hidden">
+      <div class="content-header">
+        <h2>Create New Event</h2>
+      </div>
+      <div class="form-card">
+        <form id="create-event-form" novalidate>
+          <div class="form-group">
+            <label for="event-name">Event Name</label>
+            <input type="text" id="event-name" placeholder="e.g. Tech Symposium 2026" />
+          </div>
+          <div class="form-group">
+            <label for="event-date">Date</label>
+            <input type="date" id="event-date" />
+          </div>
+          <div class="form-group">
+            <label for="event-venue">Venue</label>
+            <input type="text" id="event-venue" placeholder="e.g. Main Auditorium" />
+          </div>
+          <div class="form-group">
+            <label for="event-capacity">Maximum Capacity</label>
+            <input type="number" id="event-capacity" min="1" placeholder="e.g. 100" />
+          </div>
+          <div id="create-event-error" class="error-msg hidden"></div>
+          <div id="create-event-success" class="success-msg hidden"></div>
+          <button type="submit" class="btn btn-primary" id="create-event-btn">Create Event</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin: Event Registrations Modal/Panel -->
+    <div id="registrations-panel" class="panel hidden">
+      <div class="panel-inner">
+        <div class="panel-header">
+          <h2 id="panel-event-title">Event Registrations</h2>
+          <button id="close-panel-btn" class="btn btn-outline">Close</button>
+        </div>
+        <p id="panel-event-meta" class="panel-meta"></p>
+        <div id="registrations-list" class="registrations-table-wrap"></div>
+      </div>
+    </div>
+
+    <!-- ===== STUDENT VIEWS ===== -->
+
+    <!-- Student: Browse Events -->
+    <div id="tab-student-events" class="tab-content student-only hidden">
+      <div class="content-header">
+        <h2>Upcoming Events</h2>
+        <p class="content-subtitle">Events are sorted by date</p>
+      </div>
+      <div id="student-events-list" class="events-grid"></div>
+    </div>
+
+    <!-- Student: My Registrations -->
+    <div id="tab-my-registrations" class="tab-content student-only hidden">
+      <div class="content-header">
+        <h2>My Registrations</h2>
+      </div>
+      <div id="my-registrations-list" class="events-grid"></div>
+    </div>
+
+  </div><!-- end #app -->
+
+  <!-- Global toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
